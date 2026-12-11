@@ -1,8 +1,10 @@
 # font-family = GeistMono Nerd Font
 # font-family = Berkeley Mono
 # font-family = Menlo
-font-family = SFMono Nerd Font
-font-style = Medium
+# font-family = SFMono Nerd Font
+font-family = PlemolJP35 Console NF
+# font-family = JetBrains Mono
+# font-style = Medium
 font-size = 20
 background = #0D1117
 # background = #292A2F
@@ -11,3 +13,4 @@ cursor-style-blink = false
 shell-integration-features = no-cursor
 # theme = github-dark
 mouse-hide-while-typing = true
+confirm-close-surface = false

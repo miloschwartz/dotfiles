@@ -184,6 +184,10 @@ alias g='git '
 alias gm='git merge '
 alias gpu="git push --set-upstream origin "
 alias gl="git log --oneline -n 10"
+alias gsu='git stash -u'
+alias gsp='git stash pop'
+alias gt='git tag '
+alias gpot='git push origin tag '
 
 #python
 alias p3='python3'
@@ -205,6 +209,8 @@ alias n='npm'
 alias v='nvim '
 alias vi='nvim '
 alias vim='nvim '
+
+alias vim='claude --dangerously-skip-permissions'
 
 # dotenvx
 alias dx="dotenvx run -- "
@@ -239,3 +245,7 @@ autoload -Uz compinit
 compinit
 # End of Docker CLI completions
 export PATH="$HOME/.local/bin:$PATH"
+export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
+
+# opencode
+export PATH=/Users/miloschwartz/.opencode/bin:$PATH
