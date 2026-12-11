@@ -1,3 +1,4 @@
+require("miloschwartz.treesitter_compat")
 require("miloschwartz.remap")
 require("miloschwartz.set")
 

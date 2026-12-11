@@ -181,7 +181,31 @@ lsp_zero.set_sign_icons({
 	info = ''
 })
 
+-- Major version of the TypeScript installed for a project, or nil
+local function typescript_major(root)
+	local pkg = vim.fs.find('node_modules/typescript/package.json', { path = root, upward = true })[1]
+	if not pkg then
+		return nil
+	end
+	local ok, json = pcall(vim.json.decode, table.concat(vim.fn.readfile(pkg), '\n'))
+	if not ok or type(json.version) ~= 'string' then
+		return nil
+	end
+	return tonumber(json.version:match('^(%d+)'))
+end
+
+-- typescript-eslint doesn't support TS 7 yet, so skip eslint in those projects
+local default_eslint_root = vim.lsp.config.eslint.root_dir
 vim.lsp.config('eslint', {
 	on_attach = on_attach,
 	capabilities = capabilities,
+	root_dir = function(bufnr, on_dir)
+		default_eslint_root(bufnr, function(root)
+			local major = typescript_major(root)
+			if major and major >= 7 then
+				return
+			end
+			on_dir(root)
+		end)
+	end,
 })

@@ -94,6 +94,11 @@ _G.packer_plugins = {
     path = "/Users/miloschwartz/.local/share/nvim/site/pack/packer/start/copilot.vim",
     url = "https://github.com/github/copilot.vim"
   },
+  ["diffview.nvim"] = {
+    loaded = true,
+    path = "/Users/miloschwartz/.local/share/nvim/site/pack/packer/start/diffview.nvim",
+    url = "https://github.com/sindrets/diffview.nvim"
+  },
   ["github-nvim-theme"] = {
     loaded = true,
     path = "/Users/miloschwartz/.local/share/nvim/site/pack/packer/start/github-nvim-theme",
@@ -264,8 +269,8 @@ vim.cmd [[ packadd telescope-live-grep-args.nvim ]]
 vim.cmd [[ packadd nvim-treesitter ]]
 vim.cmd [[ packadd nvim-treesitter-textobjects ]]
 vim.cmd [[ packadd plenary.nvim ]]
-vim.cmd [[ packadd telescope.nvim ]]
 vim.cmd [[ packadd harpoon ]]
+vim.cmd [[ packadd telescope.nvim ]]
 time([[Sequenced loading]], false)
 
 _G._packer.inside_compile = false
