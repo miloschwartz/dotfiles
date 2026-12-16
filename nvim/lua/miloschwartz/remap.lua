@@ -96,8 +96,30 @@ vim.api.nvim_set_keymap('n', '<Leader>fo', '<cmd>lua require("miloschwartz/fuzzy
 -- Remap <C-e> to move the viewport down by one line while keeping the cursor in the same place
 -- vim.api.nvim_set_keymap('n', '<C-m>', 'mz<C-e>`z', { noremap = true, silent = true })
 
-vim.api.nvim_set_keymap('n', '<C-n>', ':cnext<CR>', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('n', '<C-m>', ':cprev<CR>', { noremap = true, silent = true })
+-- Next/prev quickfix item, wrapping around at the ends. With a single item,
+-- :cnext/:cprev fail with "No more items", so fall back to :cfirst/:clast.
+local function qf_step(cmd, wrap)
+    return function()
+        if #vim.fn.getqflist() == 0 then
+            vim.notify("Quickfix list is empty", vim.log.levels.WARN)
+            return
+        end
+        if not pcall(vim.cmd, cmd) then
+            vim.cmd(wrap)
+        end
+    end
+end
+vim.keymap.set('n', '<C-n>', qf_step('cnext', 'cfirst'), { silent = true })
+vim.keymap.set('n', '<C-m>', qf_step('cprev', 'clast'), { silent = true })
+
+-- <C-m> is the same key as <CR>, so the mapping above hijacks Enter. Restore
+-- the built-in Enter (open item under cursor) inside quickfix/location lists.
+vim.api.nvim_create_autocmd('FileType', {
+    pattern = 'qf',
+    callback = function(ev)
+        vim.keymap.set('n', '<CR>', '<CR>', { buffer = ev.buf, remap = false, silent = true })
+    end,
+})
 
 vim.api.nvim_set_keymap('n', '<S-8>', ':let @/ = "\\<<C-r><C-w>\\>"<cr>:set hlsearch<cr>', { noremap = true, silent = true })
 

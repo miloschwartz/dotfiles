@@ -20,3 +20,30 @@ require("mini.move").setup( {
         reindent_linewise = true,
     },
 })
+
+-- Minimap on the right edge showing git changes, diagnostics and search matches
+local map = require("mini.map")
+map.setup({
+    integrations = {
+        map.gen_integration.gitsigns(),
+        map.gen_integration.diagnostic(),
+        map.gen_integration.builtin_search(),
+    },
+    symbols = {
+        encode = map.gen_encode_symbols.dot("4x2"),
+    },
+    window = {
+        side = "right",
+        width = 12,
+        winblend = 25,
+        show_integration_count = false,
+    },
+})
+
+-- Open on startup; the map follows whichever window is current
+vim.api.nvim_create_autocmd("VimEnter", {
+    callback = function() MiniMap.open() end,
+})
+
+vim.keymap.set("n", "<leader>mm", MiniMap.toggle, { desc = "Toggle minimap" })
+vim.keymap.set("n", "<leader>mf", MiniMap.toggle_focus, { desc = "Focus minimap" })
